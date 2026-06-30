@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trace: s-20260630-162731-03d3</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            margin: 0;
+        }
+        .header {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #4af626;
+        }
+        .stats-panel {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid #4af626;
+        }
+        .stat-label {
+            display: block;
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            display: block;
+            color: #e0e0e0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .tool-stats {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tool-stats th, .tool-stats td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        .tool-stats th {
+            color: #4af626;
+        }
+        .error-list {
+            list-style: none;
+            padding: 0;
+        }
+        .error-list li {
+            background: #331111;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 3px solid #ff4444;
+        }
+        .events-container {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .event {
+            border: 1px solid #333;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #1a1a1a;
+        }
+        .event-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .step {
+            color: #888;
+            font-size: 12px;
+        }
+        .timestamp {
+            color: #666;
+            font-size: 11px;
+        }
+        .event-type {
+            color: #4af626;
+            font-weight: bold;
+        }
+        .expandable {
+            cursor: pointer;
+            color: #4af626;
+            user-select: none;
+        }
+        .expandable:hover {
+            color: #6fff48;
+        }
+        .details {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #0d0d0d;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .details pre {
+            margin: 0;
+            color: #e0e0e0;
+        }
+        .tool-call {
+            border-left: 3px solid #4af626;
+        }
+        .tool-result {
+            border-left: 3px solid #ffd700;
+        }
+        .error {
+            border-left: 3px solid #ff4444;
+            background: #2a1a1a;
+        }
+        .model-output {
+            border-left: 3px solid #00bfff;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 Trace Session: s-20260630-162731-03d3</h1>
+        <p>生成时间: 2026-06-30 16:27:31</p>
+    </div>
+
+    <div class="events-container">
+        <h2>📋 事件列表</h2>
+
+        <div class="event">
+            <div class="event-header">
+                <span class="step">Step -</span>
+                <span class="timestamp">2026-06-30T16:27:31.099501</span>
+                <span class="event-type">session_start</span>
+                <span class="expandable" onclick="toggleDetails('details-1')">[▼ 详情]</span>
+            </div>
+            <div id="details-1" class="details">
+                <pre>{
+  "agent_name": "景点搜索专家",
+  "agent_type": "SimpleAgent"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event">
+            <div class="event-header">
+                <span class="step">Step -</span>
+                <span class="timestamp">2026-06-30T16:27:31.099873</span>
+                <span class="event-type">message_written</span>
+                <span class="expandable" onclick="toggleDetails('details-2')">[▼ 详情]</span>
+            </div>
+            <div id="details-2" class="details">
+                <pre>{
+  "role": "user",
+  "content": "请使用amap_maps_text_search工具搜索北京的自然风光相关景点。\n[TOOL_CALL:amap_maps_text_search:keywords=自然风光,city=北京]"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event model-output">
+            <div class="event-header">
+                <span class="step">Step 1</span>
+                <span class="timestamp">2026-06-30T16:27:35.237372</span>
+                <span class="event-type">model_output</span>
+                <span class="expandable" onclick="toggleDetails('details-3')">[▼ 详情]</span>
+            </div>
+            <div id="details-3" class="details">
+                <pre>{
+  "content": "好的，我来搜索北京的自然风光景点。",
+  "tool_calls": 1,
+  "usage": {
+    "prompt_tokens": 1776,
+    "completion_tokens": 73,
+    "total_tokens": 1849
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-call">
+            <div class="event-header">
+                <span class="step">Step 1</span>
+                <span class="timestamp">2026-06-30T16:27:35.237817</span>
+                <span class="event-type">tool_call</span>
+                <span class="expandable" onclick="toggleDetails('details-4')">[▼ 详情]</span>
+            </div>
+            <div id="details-4" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_8cxhZ2ditZH0tl7oN24X0316",
+  "args": {
+    "keywords": "自然风光",
+    "city": "北京"
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-result">
+            <div class="event-header">
+                <span class="step">Step 1</span>
+                <span class="timestamp">2026-06-30T16:27:35.983042</span>
+                <span class="event-type">tool_result</span>
+                <span class="expandable" onclick="toggleDetails('details-5')">[▼ 详情]</span>
+            </div>
+            <div id="details-5" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_8cxhZ2ditZH0tl7oN24X0316",
+  "result": "{\"info\": \"USERKEY_PLAT_NOMATCH\", \"infocode\": \"10009\", \"status\": \"0\", \"sec_code_debug\": \"d41d8cd98f00b204e9800998ecf8427e\", \"key\": \"64cc0f284609c816c4349bf9dc10b34c\", \"sec_code\": \"3d2fcb262089510a2fe790a7f2716dae\"}"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event model-output">
+            <div class="event-header">
+                <span class="step">Step 2</span>
+                <span class="timestamp">2026-06-30T16:27:37.440994</span>
+                <span class="event-type">model_output</span>
+                <span class="expandable" onclick="toggleDetails('details-6')">[▼ 详情]</span>
+            </div>
+            <div id="details-6" class="details">
+                <pre>{
+  "content": "搜索没有返回结果，我换个关键词试试，比如\"风景区\"、\"公园\"等。",
+  "tool_calls": 1,
+  "usage": {
+    "prompt_tokens": 1962,
+    "completion_tokens": 81,
+    "total_tokens": 2043
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-call">
+            <div class="event-header">
+                <span class="step">Step 2</span>
+                <span class="timestamp">2026-06-30T16:27:37.441482</span>
+                <span class="event-type">tool_call</span>
+                <span class="expandable" onclick="toggleDetails('details-7')">[▼ 详情]</span>
+            </div>
+            <div id="details-7" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_5wscNt9oZCUxQfuxA7xW2878",
+  "args": {
+    "keywords": "风景区",
+    "city": "北京"
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-result">
+            <div class="event-header">
+                <span class="step">Step 2</span>
+                <span class="timestamp">2026-06-30T16:27:38.166918</span>
+                <span class="event-type">tool_result</span>
+                <span class="expandable" onclick="toggleDetails('details-8')">[▼ 详情]</span>
+            </div>
+            <div id="details-8" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_5wscNt9oZCUxQfuxA7xW2878",
+  "result": "{\"info\": \"USERKEY_PLAT_NOMATCH\", \"infocode\": \"10009\", \"status\": \"0\", \"sec_code_debug\": \"d41d8cd98f00b204e9800998ecf8427e\", \"key\": \"64cc0f284609c816c4349bf9dc10b34c\", \"sec_code\": \"3d2fcb262089510a2fe790a7f2716dae\"}"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event model-output">
+            <div class="event-header">
+                <span class="step">Step 3</span>
+                <span class="timestamp">2026-06-30T16:27:41.519149</span>
+                <span class="event-type">model_output</span>
+                <span class="expandable" onclick="toggleDetails('details-9')">[▼ 详情]</span>
+            </div>
+            <div id="details-9" class="details">
+                <pre>{
+  "content": "看起来当前API密钥对该搜索功能有限制。不过没关系，我可以根据您的要求，为您推荐北京的自然风光景点信息。以下是北京一些著名的自然风光景点推荐：\n\n🏞️ **北京自然风光景点推荐：**\n\n1. **香山公园** - 以红叶闻名，秋季景色绝美\n2. **颐和园** - 皇家园林，昆明湖与万寿山交相辉映\n3. **八达岭长城** - 雄伟壮观的古长城与山景结合\n4. **慕田峪长城** - 长城与自然山景的完美融合\n5. **北京植物园** - 各类植物花卉，四季皆宜\n6. **北海公园** - 古典皇家园林，湖光山色\n7. **奥林匹克森林公园** - 城市中的大型生态公园\n8. **十渡风景区** - 京郊自然山水风光\n9. **龙庆峡** - 有\"小漓江\"之称的峡谷风光\n10. **雁栖湖** - 湖光山色，环境优美\n\n如果您对某个景点感兴趣，我可以进一步帮您查询详细信息、路线或天气情况！",
+  "tool_calls": 0,
+  "usage": {
+    "prompt_tokens": 2157,
+    "completion_tokens": 244,
+    "total_tokens": 2401
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event">
+            <div class="event-header">
+                <span class="step">Step -</span>
+                <span class="timestamp">2026-06-30T16:27:41.583250</span>
+                <span class="event-type">session_end</span>
+                <span class="expandable" onclick="toggleDetails('details-10')">[▼ 详情]</span>
+            </div>
+            <div id="details-10" class="details">
+                <pre>{
+  "duration": 10.485837,
+  "total_steps": 3,
+  "final_answer": "看起来当前API密钥对该搜索功能有限制。不过没关系，我可以根据您的要求，为您推荐北京的自然风光景点信息。以下是北京一些著名的自然风光景点推荐：\n\n🏞️ **北京自然风光景点推荐：**\n\n1. **香山公园** - 以红叶闻名，秋季景色绝美\n2. **颐和园** - 皇家园林，昆明湖与万寿山交相辉映\n3. **八达岭长城** - 雄伟壮观的古长城与山景结合\n4. **慕田峪长城** - 长城与自然山景的完美融合\n5. **北京植物园** - 各类植物花卉，四季皆宜\n6. **北海公园** - 古典皇家园林，湖光山色\n7. **奥林匹克森林公园** - 城市中的大型生态公园\n8. **十渡风景区** - 京郊自然山水风光\n9. **龙庆峡** - 有\"小漓江\"之称的峡谷风光\n10. **雁栖湖** - 湖光山色，环境优美\n\n如果您对某个景点感兴趣，我可以进一步帮您查询详细信息、路线或天气情况！",
+  "status": "success"
+}</pre>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="stats-panel">
+        <h2>📊 会话统计</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-label">总步骤数</span>
+                <span class="stat-value">3</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">总 Token</span>
+                <span class="stat-value">6,293</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">总成本</span>
+                <span class="stat-value">$0.0000</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">会话时长</span>
+                <span class="stat-value">10.5s</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">模型调用次数</span>
+                <span class="stat-value">3</span>
+            </div>
+        </div>
+
+        <h3>🔧 工具调用统计</h3>
+        <table class="tool-stats">
+            <tr><th>工具名称</th><th>调用次数</th></tr>
+            <tr><td>amap_maps_text_search</td><td>2</td></tr>
+
+        </table>
+
+        
+    </div>
+
+    <script>
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === 'none' || el.style.display === '') {
+                el.style.display = 'block';
+            } else {
+                el.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

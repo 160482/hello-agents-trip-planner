@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trace: s-20260630-162742-823b</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            margin: 0;
+        }
+        .header {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #4af626;
+        }
+        .stats-panel {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid #4af626;
+        }
+        .stat-label {
+            display: block;
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            display: block;
+            color: #e0e0e0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .tool-stats {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tool-stats th, .tool-stats td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        .tool-stats th {
+            color: #4af626;
+        }
+        .error-list {
+            list-style: none;
+            padding: 0;
+        }
+        .error-list li {
+            background: #331111;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 3px solid #ff4444;
+        }
+        .events-container {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .event {
+            border: 1px solid #333;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #1a1a1a;
+        }
+        .event-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .step {
+            color: #888;
+            font-size: 12px;
+        }
+        .timestamp {
+            color: #666;
+            font-size: 11px;
+        }
+        .event-type {
+            color: #4af626;
+            font-weight: bold;
+        }
+        .expandable {
+            cursor: pointer;
+            color: #4af626;
+            user-select: none;
+        }
+        .expandable:hover {
+            color: #6fff48;
+        }
+        .details {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #0d0d0d;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .details pre {
+            margin: 0;
+            color: #e0e0e0;
+        }
+        .tool-call {
+            border-left: 3px solid #4af626;
+        }
+        .tool-result {
+            border-left: 3px solid #ffd700;
+        }
+        .error {
+            border-left: 3px solid #ff4444;
+            background: #2a1a1a;
+        }
+        .model-output {
+            border-left: 3px solid #00bfff;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 Trace Session: s-20260630-162742-823b</h1>
+        <p>生成时间: 2026-06-30 16:27:42</p>
+    </div>
+
+    <div class="events-container">
+        <h2>📋 事件列表</h2>
+
+        <div class="event">
+            <div class="event-header">
+                <span class="step">Step -</span>
+                <span class="timestamp">2026-06-30T16:27:42.694828</span>
+                <span class="event-type">session_start</span>
+                <span class="expandable" onclick="toggleDetails('details-1')">[▼ 详情]</span>
+            </div>
+            <div id="details-1" class="details">
+                <pre>{
+  "agent_name": "酒店推荐专家",
+  "agent_type": "SimpleAgent"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event">
+            <div class="event-header">
+                <span class="step">Step -</span>
+                <span class="timestamp">2026-06-30T16:27:42.695125</span>
+                <span class="event-type">message_written</span>
+                <span class="expandable" onclick="toggleDetails('details-2')">[▼ 详情]</span>
+            </div>
+            <div id="details-2" class="details">
+                <pre>{
+  "role": "user",
+  "content": "请搜索北京的舒适型酒店酒店"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event model-output">
+            <div class="event-header">
+                <span class="step">Step 1</span>
+                <span class="timestamp">2026-06-30T16:27:43.712413</span>
+                <span class="event-type">model_output</span>
+                <span class="expandable" onclick="toggleDetails('details-3')">[▼ 详情]</span>
+            </div>
+            <div id="details-3" class="details">
+                <pre>{
+  "content": "好的，我来搜索北京的酒店信息。",
+  "tool_calls": 1,
+  "usage": {
+    "prompt_tokens": 1716,
+    "completion_tokens": 71,
+    "total_tokens": 1787
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-call">
+            <div class="event-header">
+                <span class="step">Step 1</span>
+                <span class="timestamp">2026-06-30T16:27:43.715990</span>
+                <span class="event-type">tool_call</span>
+                <span class="expandable" onclick="toggleDetails('details-4')">[▼ 详情]</span>
+            </div>
+            <div id="details-4" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_2STYQf6rxXqmatHqQcyZ6754",
+  "args": {
+    "keywords": "酒店",
+    "city": "北京"
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-result">
+            <div class="event-header">
+                <span class="step">Step 1</span>
+                <span class="timestamp">2026-06-30T16:27:44.484642</span>
+                <span class="event-type">tool_result</span>
+                <span class="expandable" onclick="toggleDetails('details-5')">[▼ 详情]</span>
+            </div>
+            <div id="details-5" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_2STYQf6rxXqmatHqQcyZ6754",
+  "result": "{\"info\": \"USERKEY_PLAT_NOMATCH\", \"infocode\": \"10009\", \"status\": \"0\", \"sec_code_debug\": \"d41d8cd98f00b204e9800998ecf8427e\", \"key\": \"64cc0f284609c816c4349bf9dc10b34c\", \"sec_code\": \"3d2fcb262089510a2fe790a7f2716dae\"}"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event model-output">
+            <div class="event-header">
+                <span class="step">Step 2</span>
+                <span class="timestamp">2026-06-30T16:27:46.040108</span>
+                <span class="event-type">model_output</span>
+                <span class="expandable" onclick="toggleDetails('details-6')">[▼ 详情]</span>
+            </div>
+            <div id="details-6" class="details">
+                <pre>{
+  "content": "看起来搜索时遇到了一个密钥问题，让我换个方式再试一次。",
+  "tool_calls": 1,
+  "usage": {
+    "prompt_tokens": 1900,
+    "completion_tokens": 95,
+    "total_tokens": 1995
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-call">
+            <div class="event-header">
+                <span class="step">Step 2</span>
+                <span class="timestamp">2026-06-30T16:27:46.040378</span>
+                <span class="event-type">tool_call</span>
+                <span class="expandable" onclick="toggleDetails('details-7')">[▼ 详情]</span>
+            </div>
+            <div id="details-7" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_P3TDr1vOR70L1N1LCgp79783",
+  "args": {
+    "keywords": "北京酒店",
+    "city": "北京",
+    "citylimit": "true"
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event tool-result">
+            <div class="event-header">
+                <span class="step">Step 2</span>
+                <span class="timestamp">2026-06-30T16:27:46.813812</span>
+                <span class="event-type">tool_result</span>
+                <span class="expandable" onclick="toggleDetails('details-8')">[▼ 详情]</span>
+            </div>
+            <div id="details-8" class="details">
+                <pre>{
+  "tool_name": "amap_maps_text_search",
+  "tool_call_id": "call_00_P3TDr1vOR70L1N1LCgp79783",
+  "result": "{\"info\": \"USERKEY_PLAT_NOMATCH\", \"infocode\": \"10009\", \"status\": \"0\", \"sec_code_debug\": \"d41d8cd98f00b204e9800998ecf8427e\", \"key\": \"64cc0f284609c816c4349bf9dc10b34c\", \"sec_code\": \"3d2fcb262089510a2fe790a7f2716dae\"}"
+}</pre>
+            </div>
+        </div>
+
+        <div class="event model-output">
+            <div class="event-header">
+                <span class="step">Step 3</span>
+                <span class="timestamp">2026-06-30T16:27:50.292082</span>
+                <span class="event-type">model_output</span>
+                <span class="expandable" onclick="toggleDetails('details-9')">[▼ 详情]</span>
+            </div>
+            <div id="details-9" class="details">
+                <pre>{
+  "content": "抱歉，目前搜索工具遇到了一些技术问题（API密钥权限限制），暂时无法直接获取北京的酒店列表数据。\n\n不过我可以为您提供以下建议：\n\n**北京热门区域的舒适型酒店推荐方向：**\n\n1. **王府井/东单区域** — 靠近故宫、天安门，交通便利\n2. **西单/金融街区域** — 商业中心，购物方便\n3. **三里屯/工体区域** — 时尚潮流区，夜生活丰富\n4. **国贸/CBD区域** — 商务区，高端酒店集中\n5. **前门/大栅栏区域** — 老北京风情，靠近天坛\n6. **海淀/中关村区域** — 靠近颐和园、圆明园、清华北大\n\n**一些知名舒适型酒店品牌（北京）：**\n- 如家酒店（多个分店）\n- 汉庭酒店（多个分店）\n- 全季酒店（多个分店）\n- 维也纳酒店（多个分店）\n- 锦江之星（多个分店）\n\n如果您能告诉我您计划去北京的**具体景点或区域**，我可以帮您进一步查询酒店与景点之间的路线距离等信息！请问您有什么偏好的区域或景点吗？",
+  "tool_calls": 0,
+  "usage": {
+    "prompt_tokens": 2109,
+    "completion_tokens": 261,
+    "total_tokens": 2370
+  }
+}</pre>
+            </div>
+        </div>
+
+        <div class="event">
+            <div class="event-header">
+                <span class="step">Step -</span>
+                <span class="timestamp">2026-06-30T16:27:50.292739</span>
+                <span class="event-type">session_end</span>
+                <span class="expandable" onclick="toggleDetails('details-10')">[▼ 详情]</span>
+            </div>
+            <div id="details-10" class="details">
+                <pre>{
+  "duration": 7.600413,
+  "total_steps": 3,
+  "final_answer": "抱歉，目前搜索工具遇到了一些技术问题（API密钥权限限制），暂时无法直接获取北京的酒店列表数据。\n\n不过我可以为您提供以下建议：\n\n**北京热门区域的舒适型酒店推荐方向：**\n\n1. **王府井/东单区域** — 靠近故宫、天安门，交通便利\n2. **西单/金融街区域** — 商业中心，购物方便\n3. **三里屯/工体区域** — 时尚潮流区，夜生活丰富\n4. **国贸/CBD区域** — 商务区，高端酒店集中\n5. **前门/大栅栏区域** — 老北京风情，靠近天坛\n6. **海淀/中关村区域** — 靠近颐和园、圆明园、清华北大\n\n**一些知名舒适型酒店品牌（北京）：**\n- 如家酒店（多个分店）\n- 汉庭酒店（多个分店）\n- 全季酒店（多个分店）\n- 维也纳酒店（多个分店）\n- 锦江之星（多个分店）\n\n如果您能告诉我您计划去北京的**具体景点或区域**，我可以帮您进一步查询酒店与景点之间的路线距离等信息！请问您有什么偏好的区域或景点吗？",
+  "status": "success"
+}</pre>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="stats-panel">
+        <h2>📊 会话统计</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-label">总步骤数</span>
+                <span class="stat-value">3</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">总 Token</span>
+                <span class="stat-value">6,152</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">总成本</span>
+                <span class="stat-value">$0.0000</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">会话时长</span>
+                <span class="stat-value">7.6s</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">模型调用次数</span>
+                <span class="stat-value">3</span>
+            </div>
+        </div>
+
+        <h3>🔧 工具调用统计</h3>
+        <table class="tool-stats">
+            <tr><th>工具名称</th><th>调用次数</th></tr>
+            <tr><td>amap_maps_text_search</td><td>2</td></tr>
+
+        </table>
+
+        
+    </div>
+
+    <script>
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === 'none' || el.style.display === '') {
+                el.style.display = 'block';
+            } else {
+                el.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

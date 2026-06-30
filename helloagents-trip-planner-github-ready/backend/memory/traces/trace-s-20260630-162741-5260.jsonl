@@ -1,0 +1,4 @@
+{"ts": "2026-06-30T16:27:41.589042", "session_id": "s-20260630-162741-5260", "step": null, "event": "session_start", "payload": {"agent_name": "天气查询专家", "agent_type": "SimpleAgent"}}
+{"ts": "2026-06-30T16:27:41.589319", "session_id": "s-20260630-162741-5260", "step": null, "event": "message_written", "payload": {"role": "user", "content": "请查询北京的天气信息"}}
+{"ts": "2026-06-30T16:27:42.688627", "session_id": "s-20260630-162741-5260", "step": 1, "event": "model_output", "payload": {"content": "[TOOL_CALL:amap_maps_weather:city=北京]", "tool_calls": 0, "usage": {"prompt_tokens": 1716, "completion_tokens": 18, "total_tokens": 1734}}}
+{"ts": "2026-06-30T16:27:42.689054", "session_id": "s-20260630-162741-5260", "step": null, "event": "session_end", "payload": {"duration": 1.102198, "total_steps": 1, "final_answer": "[TOOL_CALL:amap_maps_weather:city=北京]", "status": "success"}}
